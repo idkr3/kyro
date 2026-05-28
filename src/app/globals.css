@@ -1,26 +1,55 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #3d4a3a;
+  --foreground: #f5f5f0;
+  --kyro-green: #44D62C;
+  --kyro-pink: #FF48B0;
+  --kyro-black: #101B20;
+  --kyro-dark: #2a332a;
+  --kyro-light: #f5f5f0;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-kyro-green: var(--kyro-green);
+  --color-kyro-pink: var(--kyro-pink);
+  --color-kyro-black: var(--kyro-black);
+  --color-kyro-dark: var(--kyro-dark);
+  --color-kyro-light: var(--kyro-light);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Organic blob patterns background */
+.organic-bg {
+  background-image: url("data:image/svg+xml,%3Csvg width='1440' height='900' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,150 Q200,50 400,150 T800,150 T1200,100 T1440,200 L1440,0 L0,0 Z' fill='%234a5a47' fill-opacity='0.3'/%3E%3Cpath d='M0,300 Q150,200 350,300 T700,250 T1100,350 T1440,250' fill='none' stroke='%234a5a47' stroke-width='2' stroke-opacity='0.3'/%3E%3Cpath d='M0,500 Q300,400 500,500 T900,450 T1440,550' fill='none' stroke='%234a5a47' stroke-width='2' stroke-opacity='0.2'/%3E%3Cpath d='M100,700 Q350,600 550,700 T950,650 T1340,750' fill='none' stroke='%234a5a47' stroke-width='2' stroke-opacity='0.2'/%3E%3C/svg%3E");
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--kyro-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--kyro-green);
+  border-radius: 4px;
 }
